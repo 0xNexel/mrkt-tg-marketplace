@@ -1,0 +1,33 @@
+services:
+  mrkt-api:
+    build: .
+    container_name: mrkt-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - mrkt_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  mrkt-bot:
+    build: .
+    container_name: mrkt-bot
+    restart: unless-stopped
+    profiles: ["bot"]
+    env_file:
+      - .env
+    command: ["python", "-m", "bot.main"]
+    volumes:
+      - mrkt_data:/app/data
+    depends_on:
+      mrkt-api:
+        condition: service_healthy
+
+volumes:
+  mrkt_data:

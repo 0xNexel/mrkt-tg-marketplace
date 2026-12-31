@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="dark" />
+  <title>MRKT — Telegram Gifts Marketplace</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="/static/artwork.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-frame">
+    <header class="mrkt-header">
+      <div class="mrkt-brand">
+        <div class="mrkt-wordmark">MRKT</div>
+        <div class="mrkt-sub" id="header-rate">Gifts on TON</div>
+      </div>
+      <div class="mrkt-header-right">
+        <button type="button" id="lang-btn" class="hdr-btn" aria-label="Toggle language">RU</button>
+        <button type="button" id="parser-btn" class="hdr-btn hdr-icon-label" aria-label="NFT Parser and TON Scanner">
+          <span id="ico-parser"></span>
+          <span data-i18n="hdr_parse">Scan</span>
+        </button>
+        <button type="button" id="cart-btn" class="cart-chip hidden" aria-label="Cart sweep">
+          <span id="ico-cart"></span>
+          <span id="cart-count">0</span>
+        </button>
+        <button type="button" id="balance-btn" class="balance-chip" aria-label="Wallet balance">
+          <span id="ico-header-ton" class="ton-mark"></span>
+          <span id="header-balance">0.00</span>
+          <span id="ico-header-plus" class="plus-badge"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="view-root" class="view-root" aria-live="polite"></main>
+
+    <nav class="tabbar" aria-label="Main navigation">
+      <button type="button" class="tab-btn active" data-tab="market">
+        <span class="tab-ico" id="ico-market"></span>
+        <span data-i18n="nav_market">Market</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="offers">
+        <span class="tab-ico" id="ico-offers"></span>
+        <span data-i18n="nav_offers">Offers</span>
+        <span id="offers-badge" class="tab-badge hidden">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="giveaways">
+        <span class="tab-ico" id="ico-giveaways"></span>
+        <span data-i18n="nav_giveaways">Giveaways</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="activity">
+        <span class="tab-ico" id="ico-activity"></span>
+        <span data-i18n="nav_activity">Activity</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="profile">
+        <span class="tab-ico" id="ico-profile"></span>
+        <span data-i18n="nav_profile">My Gifts</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="gift-dialog" class="mrkt-dialog" aria-labelledby="gift-dialog-title">
+    <div class="dialog-head">
+      <h2 id="gift-dialog-title">Gift</h2>
+      <button type="button" class="icon-close" data-close-dialog="gift-dialog" aria-label="Close"></button>
+    </div>
+    <div id="gift-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <dialog id="action-dialog" class="mrkt-dialog" aria-labelledby="action-dialog-title">
+    <div class="dialog-head">
+      <h2 id="action-dialog-title">Action</h2>
+      <button type="button" class="icon-close" data-close-dialog="action-dialog" aria-label="Close"></button>
+    </div>
+    <div id="action-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
